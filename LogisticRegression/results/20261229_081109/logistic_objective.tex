@@ -1,0 +1,13 @@
+\begin{table}[ht]\centering
+\caption{Objective value $h(x)$ of~\eqref{eq:logistic-model} at the points returned by the algorithms. $^\dagger$ marks runs that did not reach the tolerance.}\label{tab:logistic-objective}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}\toprule
+ & \multicolumn{1}{c}{ATMPI} & \multicolumn{1}{c}{MFRBSM} & \multicolumn{1}{c}{aGRAAL} & \multicolumn{1}{c}{GFRB} & \multicolumn{1}{c}{FBF} & \multicolumn{1}{c}{aGFRB}\\
+\cmidrule(lr){2-2}\cmidrule(lr){3-3}\cmidrule(lr){4-4}\cmidrule(lr){5-5}\cmidrule(lr){6-6}\cmidrule(lr){7-7}
+Dataset & Objective & Objective & Objective & Objective & Objective & Objective\\ \midrule
+a9a & 0.37233482 & 0.37233785$^\dagger$ & 0.37233482 & 0.37233486$^\dagger$ & 0.37233482 & 0.37233482\\
+w8a & 0.25320627 & 0.25351431$^\dagger$ & 0.25320626 & 0.25320632$^\dagger$ & 0.25320626 & 0.25320670$^\dagger$\\
+ijcnn1 & 0.25400586 & 0.25619994$^\dagger$ & 0.25400586 & 0.25400586 & 0.25400586 & 0.25408855$^\dagger$\\
+phishing & 0.19834722 & 0.21580419$^\dagger$ & 0.19834722 & 0.19854676$^\dagger$ & 0.19834985$^\dagger$ & 0.20460266$^\dagger$\\
+mushrooms & 0.08373432 & 0.09020175$^\dagger$ & 0.08373432 & 0.09047040$^\dagger$ & 0.08563217$^\dagger$ & 0.08408866$^\dagger$\\
+\bottomrule\end{tabular}\end{table}

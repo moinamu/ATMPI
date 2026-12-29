@@ -1,0 +1,13 @@
+\begin{table}[ht]\centering
+\caption{Mean number of iterations of ATMPI over 10 random problems for every dimension $m$, with and without averaging ($\theta=-0.1$ and $\theta=0$) and with and without stepsize growth. All variants use $\mu=0.4$ and $\lambda_1=0.1$. The last row is MFRBSM with the same $\mu$ and initial stepsize.}\label{tab:affine-ablation}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}\toprule
+ & \multicolumn{1}{c}{$m=200$} & \multicolumn{1}{c}{$m=500$} & \multicolumn{1}{c}{$m=1000$} & \multicolumn{1}{c}{$m=2000$}\\
+\cmidrule(lr){2-2}\cmidrule(lr){3-3}\cmidrule(lr){4-4}\cmidrule(lr){5-5}
+Method & Iter. & Iter. & Iter. & Iter.\\ \midrule
+$\theta=0$, growth & \textbf{64.5} & \textbf{69.0} & \textbf{72.5} & \textbf{76.6}\\
+$\theta=0$, no growth & 83.6 & 89.9 & 94.4 & 100.2\\
+$\theta=-0.1$, growth & 67.5 & 72.2 & 75.4 & 79.8\\
+$\theta=-0.1$, no growth & 91.8 & 98.4 & 103.3 & 109.5\\
+MFRBSM ($\mu=0.4$) & 83.5 & 89.7 & 94.2 & 99.8\\
+\bottomrule\end{tabular}\end{table}

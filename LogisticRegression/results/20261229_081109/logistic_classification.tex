@@ -1,0 +1,13 @@
+\begin{table}[ht]\centering
+\caption{Test accuracy (\%) and F1-score of the solutions returned by the algorithms. The positive class is $+1$. Best values are in bold; $^\dagger$ marks runs that did not reach the tolerance.}\label{tab:logistic-classification}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrrrrr}\toprule
+ & \multicolumn{2}{c}{ATMPI} & \multicolumn{2}{c}{MFRBSM} & \multicolumn{2}{c}{aGRAAL} & \multicolumn{2}{c}{GFRB} & \multicolumn{2}{c}{FBF} & \multicolumn{2}{c}{aGFRB}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+Dataset & Acc. & F1 & Acc. & F1 & Acc. & F1 & Acc. & F1 & Acc. & F1 & Acc. & F1\\ \midrule
+a9a & \textbf{84.53} & \textbf{0.6255} & 84.52$^\dagger$ & 0.6250$^\dagger$ & \textbf{84.53} & \textbf{0.6255} & 84.52$^\dagger$ & 0.6249$^\dagger$ & \textbf{84.53} & \textbf{0.6255} & \textbf{84.53} & \textbf{0.6255}\\
+w8a & 96.22 & 0.2457 & 97.12$^\dagger$ & 0.2372$^\dagger$ & \textbf{97.20} & \textbf{0.2842} & 97.20$^\dagger$ & 0.2842$^\dagger$ & 96.47 & 0.2500 & 97.17$^\dagger$ & 0.2719$^\dagger$\\
+ijcnn1 & \textbf{90.88} & \textbf{0.3077} & 90.71$^\dagger$ & 0.2656$^\dagger$ & \textbf{90.88} & \textbf{0.3077} & \textbf{90.88} & \textbf{0.3077} & \textbf{90.88} & \textbf{0.3077} & 90.84$^\dagger$ & 0.3014$^\dagger$\\
+phishing & 93.26 & 0.9417 & 92.85$^\dagger$ & 0.9381$^\dagger$ & 93.26 & 0.9417 & 93.40$^\dagger$ & 0.9429$^\dagger$ & 93.26$^\dagger$ & 0.9417$^\dagger$ & 93.17$^\dagger$ & 0.9409$^\dagger$\\
+mushrooms & \textbf{100.00} & \textbf{1.0000} & 100.00$^\dagger$ & 1.0000$^\dagger$ & \textbf{100.00} & \textbf{1.0000} & 100.00$^\dagger$ & 1.0000$^\dagger$ & 100.00$^\dagger$ & 1.0000$^\dagger$ & 100.00$^\dagger$ & 1.0000$^\dagger$\\
+\bottomrule\end{tabular}\end{table}

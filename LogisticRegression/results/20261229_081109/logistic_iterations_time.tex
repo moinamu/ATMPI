@@ -1,0 +1,13 @@
+\begin{table}[ht]\centering
+\caption{Number of iterations and training time (s) required to reach $\|x_n - J_1(x_n - B(x_n))\| \le 10^{-6}$ for the $\ell_1$-regularized logistic regression problems. Best values are in bold; ``--'' means that the tolerance was not reached within 20000 iterations.}\label{tab:logistic-iterations-time}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrrrrr}\toprule
+ & \multicolumn{2}{c}{ATMPI} & \multicolumn{2}{c}{MFRBSM} & \multicolumn{2}{c}{aGRAAL} & \multicolumn{2}{c}{GFRB} & \multicolumn{2}{c}{FBF} & \multicolumn{2}{c}{aGFRB}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}\cmidrule(lr){12-13}
+Dataset & Iter. & Time & Iter. & Time & Iter. & Time & Iter. & Time & Iter. & Time & Iter. & Time\\ \midrule
+a9a & 3266 & 7.777 & -- & -- & \textbf{3240} & \textbf{5.737} & -- & -- & 14135 & 36.540 & 16429 & 19.240\\
+w8a & \textbf{348} & \textbf{0.750} & -- & -- & 419 & 0.907 & -- & -- & 15845 & 82.345 & -- & --\\
+ijcnn1 & \textbf{497} & \textbf{2.059} & -- & -- & 591 & 2.377 & 4442 & 20.539 & 2224 & 19.323 & -- & --\\
+phishing & 3093 & 3.236 & -- & -- & \textbf{3060} & \textbf{2.849} & -- & -- & -- & -- & -- & --\\
+mushrooms & \textbf{1826} & \textbf{0.928} & -- & -- & 1946 & 1.165 & -- & -- & -- & -- & -- & --\\
+\bottomrule\end{tabular}\end{table}

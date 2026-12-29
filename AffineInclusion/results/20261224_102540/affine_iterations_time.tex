@@ -1,0 +1,14 @@
+\begin{table}[ht]\centering
+\caption{Mean number of iterations and mean computation time (s) over 10 random problems for every dimension $m$, for the affine variational inclusion problem. Best values are in bold.}\label{tab:affine-iterations-time}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}\toprule
+ & \multicolumn{2}{c}{$m=200$} & \multicolumn{2}{c}{$m=500$} & \multicolumn{2}{c}{$m=1000$} & \multicolumn{2}{c}{$m=2000$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Method & Iter. & Time & Iter. & Time & Iter. & Time & Iter. & Time\\ \midrule
+ATMPI & \textbf{67.1} & \textbf{0.0008} & \textbf{71.8} & \textbf{0.0085} & \textbf{75.4} & \textbf{0.0712} & \textbf{79.8} & \textbf{0.4350}\\
+MFRBSM & 71.0 & 0.0009 & 76.6 & 0.0097 & 80.7 & 0.0815 & 85.4 & 0.4696\\
+aGRAAL & 112.1 & 0.0012 & 122.6 & 0.0183 & 130.9 & 0.1378 & 139.4 & 0.7767\\
+GFRB & 158.3 & 0.0017 & 166.4 & 0.0216 & 170.2 & 0.1604 & 174.3 & 0.9607\\
+FBF & 86.2 & 0.0011 & 90.4 & 0.0177 & 93.1 & 0.1512 & 95.2 & 0.6917\\
+aGFRB & 72.8 & 0.0009 & 77.1 & 0.0120 & 80.2 & 0.0839 & 84.8 & 0.4692\\
+\bottomrule\end{tabular}\end{table}

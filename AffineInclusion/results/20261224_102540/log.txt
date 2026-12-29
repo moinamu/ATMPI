@@ -1,0 +1,383 @@
+Date          : 2026-12-24 10:38
+Julia version : 1.12.6
+CPU           : Intel(R) Core(TM) Ultra 7 155U
+Memory        : 15.5 GB
+
+Setup
+  ATMPI           : θ = -0.1, μ = 0.4380, λ1 = 0.1, α_n = β_n = 1/(n+1)^1.001
+  FBF             : λ = 0.5/L
+  GFRB            : a = 0, b = 0.5, γ = 0.25/L
+  MFRBSM          : μ = 0.49, λ0 = λ-1 = 0.1
+  aGFRB           : α = 0.01, δ = 0.01, ε = 1e-12, c₁ = 0.3970, c₂ = 0.4411, γ_k = 0.1/k^1.001, λ0 = λ-1 = 0.1
+  aGRAAL          : φ = 1.5, λ0 = 0.1, λ_max = 1e+06
+  cases           : [(name = "m = 200, seed 1", m = 200, seed = 1), (name = "m = 200, seed 2", m = 200, seed = 2), (name = "m = 200, seed 3", m = 200, seed = 3), (name = "m = 200, seed 4", m = 200, seed = 4), (name = "m = 200, seed 5", m = 200, seed = 5), (name = "m = 200, seed 6", m = 200, seed = 6), (name = "m = 200, seed 7", m = 200, seed = 7), (name = "m = 200, seed 8", m = 200, seed = 8), (name = "m = 200, seed 9", m = 200, seed = 9), (name = "m = 200, seed 10", m = 200, seed = 10), (name = "m = 500, seed 1", m = 500, seed = 1), (name = "m = 500, seed 2", m = 500, seed = 2), (name = "m = 500, seed 3", m = 500, seed = 3), (name = "m = 500, seed 4", m = 500, seed = 4), (name = "m = 500, seed 5", m = 500, seed = 5), (name = "m = 500, seed 6", m = 500, seed = 6), (name = "m = 500, seed 7", m = 500, seed = 7), (name = "m = 500, seed 8", m = 500, seed = 8), (name = "m = 500, seed 9", m = 500, seed = 9), (name = "m = 500, seed 10", m = 500, seed = 10), (name = "m = 1000, seed 1", m = 1000, seed = 1), (name = "m = 1000, seed 2", m = 1000, seed = 2), (name = "m = 1000, seed 3", m = 1000, seed = 3), (name = "m = 1000, seed 4", m = 1000, seed = 4), (name = "m = 1000, seed 5", m = 1000, seed = 5), (name = "m = 1000, seed 6", m = 1000, seed = 6), (name = "m = 1000, seed 7", m = 1000, seed = 7), (name = "m = 1000, seed 8", m = 1000, seed = 8), (name = "m = 1000, seed 9", m = 1000, seed = 9), (name = "m = 1000, seed 10", m = 1000, seed = 10), (name = "m = 2000, seed 1", m = 2000, seed = 1), (name = "m = 2000, seed 2", m = 2000, seed = 2), (name = "m = 2000, seed 3", m = 2000, seed = 3), (name = "m = 2000, seed 4", m = 2000, seed = 4), (name = "m = 2000, seed 5", m = 2000, seed = 5), (name = "m = 2000, seed 6", m = 2000, seed = 6), (name = "m = 2000, seed 7", m = 2000, seed = 7), (name = "m = 2000, seed 8", m = 2000, seed = 8), (name = "m = 2000, seed 9", m = 2000, seed = 9), (name = "m = 2000, seed 10", m = 2000, seed = 10)]
+  consecutive     : 1
+  date            : 20261224_102540
+  initial_point   : x0 with N(0,1) entries (problem.jl), shared by all methods
+  julia_version   : 1.12.6
+  max_iterations  : 20000
+  methods         : ["ATMPI", "MFRBSM", "aGRAAL", "GFRB", "FBF", "aGFRB"]
+  problem         : affine_inclusion
+  stopping        : ‖x − J_A(x − B(x))‖ ≤ tol (stopping test not timed)
+  timing          : median of 5 runs; one BLAS thread; stopping test not timed
+  tolerance       : 1.0e-6
+
+m = 200, seed 1
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          65      0.001       66       65     7.67e-07  converged
+  MFRBSM         68      0.001       70       68     7.80e-07  converged
+  aGRAAL        110      0.001      112      111     8.17e-07  converged
+  GFRB          152      0.002      155      152     9.89e-07  converged
+  FBF            84      0.001      168       84     8.98e-07  converged
+  aGFRB          70      0.001       73       70     9.09e-07  converged
+
+m = 200, seed 2
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          70      0.001       71       70     7.82e-07  converged
+  MFRBSM         74      0.001       76       74     9.66e-07  converged
+  aGRAAL        110      0.001      112      111     9.17e-07  converged
+  GFRB          160      0.002      163      160     9.22e-07  converged
+  FBF            87      0.001      174       87     8.60e-07  converged
+  aGFRB          76      0.001       79       76     8.05e-07  converged
+
+m = 200, seed 3
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          68      0.001       69       68     9.67e-07  converged
+  MFRBSM         74      0.001       76       74     8.54e-07  converged
+  aGRAAL        110      0.001      112      111     8.86e-07  converged
+  GFRB          159      0.002      162      159     9.36e-07  converged
+  FBF            86      0.001      172       86     8.72e-07  converged
+  aGFRB          80      0.001       83       80     8.41e-07  converged
+
+m = 200, seed 4
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          65      0.001       66       65     8.44e-07  converged
+  MFRBSM         69      0.001       71       69     8.57e-07  converged
+  aGRAAL        114      0.001      116      115     8.83e-07  converged
+  GFRB          162      0.002      165      162     9.37e-07  converged
+  FBF            87      0.001      174       87     9.20e-07  converged
+  aGFRB          71      0.001       74       71     8.16e-07  converged
+
+m = 200, seed 5
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          66      0.001       67       66     9.28e-07  converged
+  MFRBSM         70      0.001       72       70     8.72e-07  converged
+  aGRAAL        111      0.001      113      112     9.73e-07  converged
+  GFRB          153      0.002      156      153     9.97e-07  converged
+  FBF            83      0.001      166       83     9.35e-07  converged
+  aGFRB          70      0.001       73       70     7.56e-07  converged
+
+m = 200, seed 6
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          65      0.001       66       65     7.64e-07  converged
+  MFRBSM         69      0.001       71       69     9.74e-07  converged
+  aGRAAL        116      0.001      118      117     9.51e-07  converged
+  GFRB          159      0.002      162      159     9.55e-07  converged
+  FBF            86      0.001      172       86     8.82e-07  converged
+  aGFRB          71      0.001       74       71     8.87e-07  converged
+
+m = 200, seed 7
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          67      0.001       68       67     8.28e-07  converged
+  MFRBSM         71      0.001       73       71     9.04e-07  converged
+  aGRAAL        107      0.001      109      108     9.84e-07  converged
+  GFRB          160      0.002      163      160     9.18e-07  converged
+  FBF            88      0.001      176       88     8.51e-07  converged
+  aGFRB          73      0.001       76       73     8.16e-07  converged
+
+m = 200, seed 8
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          71      0.001       72       71     8.45e-07  converged
+  MFRBSM         75      0.001       77       75     9.70e-07  converged
+  aGRAAL        112      0.001      114      113     9.00e-07  converged
+  GFRB          167      0.002      170      167     9.54e-07  converged
+  FBF            90      0.001      180       90     9.86e-07  converged
+  aGFRB          73      0.001       76       73     9.99e-07  converged
+
+m = 200, seed 9
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          66      0.001       67       66     7.50e-07  converged
+  MFRBSM         69      0.001       71       69     9.57e-07  converged
+  aGRAAL        113      0.001      115      114     8.62e-07  converged
+  GFRB          153      0.002      156      153     9.13e-07  converged
+  FBF            84      0.001      168       84     8.50e-07  converged
+  aGFRB          71      0.001       74       71     8.49e-07  converged
+
+m = 200, seed 10
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          68      0.001       69       68     9.61e-07  converged
+  MFRBSM         71      0.001       73       71     9.19e-07  converged
+  aGRAAL        118      0.002      120      119     9.03e-07  converged
+  GFRB          158      0.002      161      158     9.89e-07  converged
+  FBF            87      0.001      174       87     8.23e-07  converged
+  aGFRB          73      0.001       76       73     8.09e-07  converged
+
+m = 500, seed 1
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          71      0.012       72       71     8.16e-07  converged
+  MFRBSM         75      0.013       77       75     8.47e-07  converged
+  aGRAAL        121      0.031      123      122     7.88e-07  converged
+  GFRB          160      0.021      163      160     9.41e-07  converged
+  FBF            86      0.010      172       86     9.47e-07  converged
+  aGFRB          74      0.019       77       74     7.69e-07  converged
+
+m = 500, seed 2
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          72      0.011       73       72     7.73e-07  converged
+  MFRBSM         78      0.006       80       78     8.34e-07  converged
+  aGRAAL        122      0.012      124      123     8.92e-07  converged
+  GFRB          174      0.017      177      174     9.50e-07  converged
+  FBF            94      0.014      188       94     9.53e-07  converged
+  aGFRB          78      0.019       81       78     8.38e-07  converged
+
+m = 500, seed 3
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          72      0.007       73       72     9.01e-07  converged
+  MFRBSM         77      0.013       79       77     9.53e-07  converged
+  aGRAAL        125      0.030      127      126     9.76e-07  converged
+  GFRB          164      0.018      167      164     9.36e-07  converged
+  FBF            89      0.017      178       89     8.53e-07  converged
+  aGFRB          78      0.012       81       78     8.07e-07  converged
+
+m = 500, seed 4
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          72      0.006       73       72     9.32e-07  converged
+  MFRBSM         76      0.006       78       76     8.32e-07  converged
+  aGRAAL        124      0.023      126      125     9.70e-07  converged
+  GFRB          163      0.024      166      163     9.28e-07  converged
+  FBF            90      0.021      180       90     9.92e-07  converged
+  aGFRB          76      0.007       79       76     9.48e-07  converged
+
+m = 500, seed 5
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          72      0.007       73       72     9.03e-07  converged
+  MFRBSM         76      0.007       78       76     9.14e-07  converged
+  aGRAAL        119      0.010      121      120     9.22e-07  converged
+  GFRB          170      0.025      173      170     9.54e-07  converged
+  FBF            92      0.026      184       92     9.85e-07  converged
+  aGFRB          77      0.007       80       77     9.46e-07  converged
+
+m = 500, seed 6
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          71      0.011       72       71     8.55e-07  converged
+  MFRBSM         76      0.018       78       76     9.15e-07  converged
+  aGRAAL        126      0.011      128      127     8.77e-07  converged
+  GFRB          163      0.019      166      163     9.53e-07  converged
+  FBF            89      0.016      178       89     8.35e-07  converged
+  aGFRB          76      0.012       79       76     7.94e-07  converged
+
+m = 500, seed 7
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          74      0.006       75       74     9.49e-07  converged
+  MFRBSM         78      0.007       80       78     9.77e-07  converged
+  aGRAAL        125      0.022      127      126     8.93e-07  converged
+  GFRB          173      0.022      176      173     9.79e-07  converged
+  FBF            94      0.015      188       94     8.31e-07  converged
+  aGFRB          80      0.015       83       80     8.12e-07  converged
+
+m = 500, seed 8
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          69      0.008       70       69     9.58e-07  converged
+  MFRBSM         74      0.010       76       74     8.32e-07  converged
+  aGRAAL        116      0.020      118      117     9.93e-07  converged
+  GFRB          169      0.023      172      169     9.11e-07  converged
+  FBF            91      0.024      182       91     9.14e-07  converged
+  aGFRB          74      0.010       77       74     8.86e-07  converged
+
+m = 500, seed 9
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          72      0.010       73       72     9.52e-07  converged
+  MFRBSM         78      0.009       80       78     9.93e-07  converged
+  aGRAAL        121      0.014      123      122     8.77e-07  converged
+  GFRB          164      0.036      167      164     9.41e-07  converged
+  FBF            89      0.025      178       89     9.21e-07  converged
+  aGFRB          79      0.013       82       79     8.58e-07  converged
+
+m = 500, seed 10
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          73      0.006       74       73     9.42e-07  converged
+  MFRBSM         78      0.007       80       78     8.92e-07  converged
+  aGRAAL        127      0.010      129      128     9.13e-07  converged
+  GFRB          164      0.012      167      164     9.38e-07  converged
+  FBF            90      0.010      180       90     9.07e-07  converged
+  aGFRB          79      0.006       82       79     7.99e-07  converged
+
+m = 1000, seed 1
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          77      0.054       78       77     7.98e-07  converged
+  MFRBSM         82      0.115       84       82     7.74e-07  converged
+  aGRAAL        130      0.130      132      131     8.12e-07  converged
+  GFRB          172      0.129      175      172     9.46e-07  converged
+  FBF            93      0.167      186       93     8.50e-07  converged
+  aGFRB          81      0.127       84       81     7.84e-07  converged
+
+m = 1000, seed 2
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          76      0.106       77       76     7.90e-07  converged
+  MFRBSM         81      0.106       83       81     7.91e-07  converged
+  aGRAAL        129      0.176      131      130     8.97e-07  converged
+  GFRB          169      0.194      172      169     9.73e-07  converged
+  FBF            93      0.156      186       93     9.28e-07  converged
+  aGFRB          80      0.055       83       80     9.09e-07  converged
+
+m = 1000, seed 3
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          76      0.056       77       76     8.42e-07  converged
+  MFRBSM         82      0.061       84       82     8.40e-07  converged
+  aGRAAL        134      0.175      136      135     9.61e-07  converged
+  GFRB          179      0.119      182      179     9.10e-07  converged
+  FBF            98      0.120      196       98     8.62e-07  converged
+  aGFRB          81      0.103       84       81     8.17e-07  converged
+
+m = 1000, seed 4
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          74      0.087       75       74     7.91e-07  converged
+  MFRBSM         79      0.069       81       79     9.56e-07  converged
+  aGRAAL        128      0.136      130      129     8.28e-07  converged
+  GFRB          168      0.164      171      168     9.63e-07  converged
+  FBF            92      0.150      184       92     9.36e-07  converged
+  aGFRB          79      0.077       82       79     7.92e-07  converged
+
+m = 1000, seed 5
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          75      0.067       76       75     8.80e-07  converged
+  MFRBSM         80      0.063       82       80     8.82e-07  converged
+  aGRAAL        131      0.154      133      132     8.15e-07  converged
+  GFRB          167      0.177      170      167     9.11e-07  converged
+  FBF            92      0.145      184       92     9.51e-07  converged
+  aGFRB          79      0.094       82       79     7.99e-07  converged
+
+m = 1000, seed 6
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          74      0.093       75       74     9.12e-07  converged
+  MFRBSM         78      0.084       80       78     9.47e-07  converged
+  aGRAAL        133      0.113      135      134     8.39e-07  converged
+  GFRB          170      0.140      173      170     9.47e-07  converged
+  FBF            94      0.145      188       94     8.36e-07  converged
+  aGFRB          78      0.053       81       78     9.97e-07  converged
+
+m = 1000, seed 7
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          76      0.075       77       76     9.44e-07  converged
+  MFRBSM         81      0.093       83       81     8.40e-07  converged
+  aGRAAL        132      0.114      134      133     9.14e-07  converged
+  GFRB          173      0.160      176      173     9.30e-07  converged
+  FBF            94      0.162      188       94     8.71e-07  converged
+  aGFRB          81      0.069       84       81     8.90e-07  converged
+
+m = 1000, seed 8
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          77      0.051       78       77     8.33e-07  converged
+  MFRBSM         82      0.085       84       82     8.22e-07  converged
+  aGRAAL        134      0.127      136      135     9.78e-07  converged
+  GFRB          167      0.187      170      167     9.92e-07  converged
+  FBF            91      0.130      182       91     9.55e-07  converged
+  aGFRB          83      0.101       86       83     9.41e-07  converged
+
+m = 1000, seed 9
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          74      0.077       75       74     9.70e-07  converged
+  MFRBSM         82      0.090       84       82     8.08e-07  converged
+  aGRAAL        129      0.152      131      130     9.95e-07  converged
+  GFRB          170      0.205      173      170     9.31e-07  converged
+  FBF            92      0.179      184       92     9.55e-07  converged
+  aGFRB          80      0.104       83       80     8.27e-07  converged
+
+m = 1000, seed 10
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          75      0.046       76       75     8.83e-07  converged
+  MFRBSM         80      0.049       82       80     7.81e-07  converged
+  aGRAAL        129      0.103      131      130     8.90e-07  converged
+  GFRB          167      0.129      170      167     9.82e-07  converged
+  FBF            92      0.159      184       92     9.05e-07  converged
+  aGFRB          80      0.058       83       80     7.61e-07  converged
+
+m = 2000, seed 1
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          80      0.450       81       80     9.05e-07  converged
+  MFRBSM         86      0.539       88       86     8.02e-07  converged
+  aGRAAL        141      0.824      143      142     9.25e-07  converged
+  GFRB          178      1.015      181      178     9.71e-07  converged
+  FBF            97      0.740      194       97     8.72e-07  converged
+  aGFRB          85      0.513       88       85     8.12e-07  converged
+
+m = 2000, seed 2
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          80      0.403       81       80     7.65e-07  converged
+  MFRBSM         85      0.487       87       85     8.56e-07  converged
+  aGRAAL        143      0.846      145      144     9.61e-07  converged
+  GFRB          175      0.986      178      175     9.70e-07  converged
+  FBF            95      0.751      190       95     9.11e-07  converged
+  aGFRB          84      0.444       87       84     9.97e-07  converged
+
+m = 2000, seed 3
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          78      0.476       79       78     9.79e-07  converged
+  MFRBSM         84      0.463       86       84     7.90e-07  converged
+  aGRAAL        138      0.774      140      139     9.21e-07  converged
+  GFRB          172      1.032      175      172     9.30e-07  converged
+  FBF            94      0.656      188       94     8.88e-07  converged
+  aGFRB          84      0.523       87       84     9.02e-07  converged
+
+m = 2000, seed 4
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          81      0.463       82       81     9.21e-07  converged
+  MFRBSM         86      0.446       88       86     9.78e-07  converged
+  aGRAAL        143      0.797      145      144     9.28e-07  converged
+  GFRB          176      0.922      179      176     9.69e-07  converged
+  FBF            97      0.784      194       97     8.48e-07  converged
+  aGFRB          86      0.492       89       86     8.15e-07  converged
+
+m = 2000, seed 5
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          78      0.457       79       78     9.64e-07  converged
+  MFRBSM         84      0.476       86       84     8.13e-07  converged
+  aGRAAL        135      0.794      137      136     8.70e-07  converged
+  GFRB          176      1.005      179      176     9.79e-07  converged
+  FBF            95      0.764      190       95     9.90e-07  converged
+  aGFRB          84      0.523       87       84     9.40e-07  converged
+
+m = 2000, seed 6
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          79      0.412       80       79     9.12e-07  converged
+  MFRBSM         85      0.490       87       85     9.85e-07  converged
+  aGRAAL        135      0.764      137      136     8.35e-07  converged
+  GFRB          169      1.068      172      169     9.35e-07  converged
+  FBF            93      0.648      186       93     8.50e-07  converged
+  aGFRB          85      0.450       88       85     8.68e-07  converged
+
+m = 2000, seed 7
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          80      0.470       81       80     9.31e-07  converged
+  MFRBSM         85      0.494       87       85     8.65e-07  converged
+  aGRAAL        141      0.746      143      142     8.77e-07  converged
+  GFRB          176      0.911      179      176     9.18e-07  converged
+  FBF            97      0.572      194       97     8.65e-07  converged
+  aGFRB          85      0.435       88       85     7.80e-07  converged
+
+m = 2000, seed 8
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          81      0.379       82       81     7.98e-07  converged
+  MFRBSM         86      0.411       88       86     9.74e-07  converged
+  aGRAAL        137      0.704      139      138     8.92e-07  converged
+  GFRB          174      0.920      177      174     9.16e-07  converged
+  FBF            95      0.708      190       95     8.71e-07  converged
+  aGFRB          85      0.512       88       85     9.51e-07  converged
+
+m = 2000, seed 9
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          81      0.467       82       81     8.04e-07  converged
+  MFRBSM         87      0.434       89       87     9.10e-07  converged
+  aGRAAL        141      0.787      143      142     9.56e-07  converged
+  GFRB          174      0.890      177      174     9.06e-07  converged
+  FBF            95      0.716      190       95     9.41e-07  converged
+  aGFRB          85      0.434       88       85     9.15e-07  converged
+
+m = 2000, seed 10
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI          80      0.373       81       80     8.50e-07  converged
+  MFRBSM         86      0.456       88       86     8.72e-07  converged
+  aGRAAL        140      0.732      142      141     7.88e-07  converged
+  GFRB          173      0.859      176      173     9.65e-07  converged
+  FBF            94      0.578      188       94     9.86e-07  converged
+  aGFRB          85      0.366       88       85     9.64e-07  converged

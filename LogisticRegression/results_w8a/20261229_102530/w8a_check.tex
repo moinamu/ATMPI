@@ -1,0 +1,11 @@
+\begin{table}[ht]\centering
+\caption{Results on w8a with the tolerance $10^{-8}$ (at most 100000 iterations): objective value, number of nonzero coefficients ($|x_i|>10^{-8}$), test accuracy (\%) and F1-score. $^\dagger$ marks runs that did not reach the tolerance. Always predicting the larger class gives an accuracy of 96.96\% and an F1-score of 0.0000.}\label{tab:w8a-check}
+\begin{tabular}{lrrrrr}\toprule
+Method & Iter. & $h(x)$ & Nonzeros & Acc. & F1\\ \midrule
+ATMPI & 623 & 0.2532062631 & 64 & 96.48 & 0.2504\\
+MFRBSM & 100000$^\dagger$ & 0.2532062695 & 64 & 97.20 & 0.2842\\
+aGRAAL & 722 & 0.2532062630 & 64 & 97.20 & 0.2842\\
+GFRB & 59640 & 0.2532062630 & 64 & 97.20 & 0.2842\\
+FBF & 29826 & 0.2532062630 & 64 & 96.48 & 0.2504\\
+aGFRB & 71253 & 0.2532062630 & 64 & 97.20 & 0.2842\\
+\bottomrule\end{tabular}\end{table}

@@ -1,0 +1,75 @@
+Date          : 2026-12-29 10:12
+Julia version : 1.12.6
+CPU           : Intel(R) Core(TM) Ultra 7 155U
+Memory        : 15.5 GB
+
+Setup
+  ATMPI           : θ = -0.1, μ = 0.4380, λ1 = 0.1, α_n = β_n = 1/(n+1)^1.001
+  FBF             : λ = 0.5/L
+  GFRB            : a = 0, b = 0.5, γ = 0.25/L
+  MFRBSM          : μ = 0.49, λ0 = λ-1 = 0.1
+  aGFRB           : α = 0.01, δ = 0.01, ε = 1e-12, c₁ = 0.3970, c₂ = 0.4411, γ_k = 0.1/k^1.001, λ0 = λ-1 = 0.1
+  aGRAAL          : φ = 1.5, λ0 = 0.1, λ_max = 1e+06
+  consecutive     : 1
+  datasets        : [(name = "a9a", train = "a9a.txt", test = "a9a.t", seed = 1), (name = "w8a", train = "w8a.txt", test = "w8a.t", seed = 2), (name = "ijcnn1", train = "ijcnn1.txt", test = "ijcnn1.t", seed = 3), (name = "phishing", train = "phishing.txt", test = "", seed = 4), (name = "mushrooms", train = "mushrooms.txt", test = "", seed = 5)]
+  date            : 20261229_081109
+  evaluation      : fit on the training data; accuracy and F1 on the test data
+  initial_point   : x0 = 4(rand − 0.5), seed of the dataset, shared by all methods
+  julia_version   : 1.12.6
+  lipschitz       : L = ‖D‖₂²/(4m), ‖D‖₂ by power iteration (tol 1e-10)
+  max_iterations  : 20000
+  methods         : ["ATMPI", "MFRBSM", "aGRAAL", "GFRB", "FBF", "aGFRB"]
+  nu_rule         : ν = 0.005‖Dᵀb‖∞ / m (training data)
+  preprocessing   : original features; labels in {-1,+1}; no intercept
+  problem         : logistic_regression
+  split_rule      : official LIBSVM test file if given; otherwise random 80/20 split
+  split_seed      : 1
+  stopping        : ‖x − J_A(x − B(x))‖ ≤ tol (stopping test not timed)
+  test_fraction   : 0.2
+  timing          : median of 5 runs; one BLAS thread; stopping test not timed
+  tolerance       : 1.0e-6
+
+a9a
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI        3266      7.777     3267     3266     9.99e-07  converged
+  MFRBSM      20000     35.493    20002    20000     1.10e-04  maxiter
+  aGRAAL       3240      5.737     3242     3241     9.97e-07  converged
+  GFRB        20000     33.310    20003    20000     1.12e-05  maxiter
+  FBF         14135     36.540    28270    14135     9.99e-07  converged
+  aGFRB       16429     19.240    16432    16429     1.00e-06  converged
+
+w8a
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI         348      0.750      349      348     9.88e-07  converged
+  MFRBSM      20000     48.298    20002    20000     7.33e-04  maxiter
+  aGRAAL        419      0.907      421      420     9.85e-07  converged
+  GFRB        20000     46.665    20003    20000     7.32e-06  maxiter
+  FBF         15845     82.345    31690    15845     1.00e-06  converged
+  aGFRB       20000     80.212    20003    20000     2.27e-05  maxiter
+
+ijcnn1
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI         497      2.059      498      497     9.94e-07  converged
+  MFRBSM      20000     86.765    20002    20000     1.56e-03  maxiter
+  aGRAAL        591      2.377      593      592     9.86e-07  converged
+  GFRB         4442     20.539     4445     4442     1.00e-06  converged
+  FBF          2224     19.323     4448     2224     9.99e-07  converged
+  aGFRB       20000     80.499    20003    20000     2.64e-04  maxiter
+
+phishing
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI        3093      3.236     3094     3093     9.99e-07  converged
+  MFRBSM      20000     21.153    20002    20000     3.16e-03  maxiter
+  aGRAAL       3060      2.849     3062     3061     1.00e-06  converged
+  GFRB        20000     18.524    20003    20000     1.85e-04  maxiter
+  FBF         20000     41.508    40000    20000     1.85e-05  maxiter
+  aGFRB       20000     22.419    20003    20000     1.05e-03  maxiter
+
+mushrooms
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI        1826      0.928     1827     1826     9.94e-07  converged
+  MFRBSM      20000     11.922    20002    20000     2.03e-03  maxiter
+  aGRAAL       1946      1.165     1948     1947     9.91e-07  converged
+  GFRB        20000     12.397    20003    20000     2.06e-03  maxiter
+  FBF         20000     24.336    40000    20000     1.10e-03  maxiter
+  aGFRB       20000     11.697    20003    20000     6.75e-04  maxiter

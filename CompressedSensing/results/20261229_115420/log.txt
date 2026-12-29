@@ -1,0 +1,52 @@
+Date          : 2026-12-29 11:56
+Julia version : 1.12.6
+CPU           : Intel(R) Core(TM) Ultra 7 155U
+Memory        : 15.5 GB
+
+Setup
+  ATMPI           : θ = -0.1, μ = 0.4380, λ1 = 0.1, α_n = β_n = 1/(n+1)^1.001
+  FBF             : λ = 0.5/L
+  GFRB            : a = 0, b = 0.5, γ = 0.25/L
+  MFRBSM          : μ = 0.49, λ0 = λ-1 = 0.1
+  aGFRB           : α = 0.01, δ = 0.01, ε = 1e-12, c₁ = 0.3970, c₂ = 0.4411, γ_k = 0.1/k^1.001, λ0 = λ-1 = 0.1
+  aGRAAL          : φ = 1.5, λ0 = 0.1, λ_max = 1e+06
+  cases           : [(name = "N = 512", K = 20, M = 128, N = 512, seed = 1), (name = "N = 1024", K = 40, M = 256, N = 1024, seed = 2), (name = "N = 2048", K = 60, M = 512, N = 2048, seed = 3)]
+  consecutive     : 1
+  data            : x_true: K entries ±1; C: N(0,1) entries; noise: std 0.01
+  date            : 20261229_115420
+  initial_point   : x0 = 0, shared by all methods
+  julia_version   : 1.12.6
+  max_iterations  : 20000
+  methods         : ["ATMPI", "MFRBSM", "aGRAAL", "GFRB", "FBF", "aGFRB"]
+  omega_rule      : ω = 0.005‖Cᵀb‖∞
+  problem         : compressed_sensing
+  stopping        : ‖x − J_A(x − B(x))‖ ≤ tol (stopping test not timed)
+  timing          : median of 5 runs; one BLAS thread; stopping test not timed
+  tolerance       : 1.0e-6
+
+N = 512
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI        1620      0.096     1621     1620     9.39e-07  converged
+  MFRBSM       4854      0.301     4856     4854     9.86e-07  converged
+  aGRAAL       2563      0.178     2565     2564     9.59e-07  converged
+  GFRB        10052      0.586    10055    10052     9.95e-07  converged
+  FBF          5030      0.330    10060     5030     9.95e-07  converged
+  aGFRB        3373      0.141     3376     3373     9.91e-07  converged
+
+N = 1024
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI        1700      0.235     1701     1700     9.68e-07  converged
+  MFRBSM       5262      0.765     5264     5262     9.87e-07  converged
+  aGRAAL       2713      0.411     2715     2714     9.48e-07  converged
+  GFRB        11387      1.559    11390    11387     9.96e-07  converged
+  FBF          5698      0.635    11396     5698     9.93e-07  converged
+  aGFRB        3404      0.279     3407     3404     9.84e-07  converged
+
+N = 2048
+  Method       Iter   Time (s)       #B       #J   Stop value  Status
+  ATMPI        1078      0.489     1079     1078     9.61e-07  converged
+  MFRBSM       2912      1.272     2914     2912     9.91e-07  converged
+  aGRAAL       1736      0.638     1738     1737     9.35e-07  converged
+  GFRB         6492      2.558     6495     6492     9.99e-07  converged
+  FBF          3251      2.560     6502     3251     9.90e-07  converged
+  aGFRB        2003      0.853     2006     2003     9.90e-07  converged
