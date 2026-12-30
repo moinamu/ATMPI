@@ -1,0 +1,19 @@
+\begin{table}[ht]\centering
+\caption{Objective value $h(x)$ of~\eqref{eq:logistic-model} and residual at the points returned by the methods. $^\dagger$ marks runs that did not reach the tolerance.}\label{tab:logistic-objective}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrrr}\toprule
+ & \multicolumn{2}{c}{a9a} & \multicolumn{2}{c}{w8a} & \multicolumn{2}{c}{ijcnn1} & \multicolumn{2}{c}{phishing} & \multicolumn{2}{c}{mushrooms}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Method & $h(x)$ & Res. & $h(x)$ & Res. & $h(x)$ & Res. & $h(x)$ & Res. & $h(x)$ & Res.\\ \midrule
+ATMPI (0.1) & 0.37233482 & 1.0e-06 & 0.25320627 & 9.9e-07 & 0.25400586 & 9.9e-07 & 0.19973415 & 1.0e-06 & 0.08320897 & 1.0e-06\\
+MFRBSM (0.1) & 0.37233785$^\dagger$ & 1.1e-04$^\dagger$ & 0.25351431$^\dagger$ & 7.3e-04$^\dagger$ & 0.25619994$^\dagger$ & 1.6e-03$^\dagger$ & 0.21718765$^\dagger$ & 3.2e-03$^\dagger$ & 0.08960783$^\dagger$ & 2.0e-03$^\dagger$\\
+aGRAAL (0.1) & 0.37233482 & 1.0e-06 & 0.25320626 & 9.8e-07 & 0.25400586 & 9.9e-07 & 0.19973415 & 1.0e-06 & 0.08320897 & 1.0e-06\\
+aGFRB (0.1) & 0.37233482 & 1.0e-06 & 0.25320670$^\dagger$ & 2.3e-05$^\dagger$ & 0.25408855$^\dagger$ & 2.6e-04$^\dagger$ & 0.20599770$^\dagger$ & 1.0e-03$^\dagger$ & 0.08360807$^\dagger$ & 6.9e-04$^\dagger$\\
+ATMPI (10) & 0.37233482 & 1.0e-06 & 0.25320627 & 9.9e-07 & 0.25400586 & 9.9e-07 & 0.19973415 & 1.0e-06 & 0.08320897 & 1.0e-06\\
+MFRBSM (10) & 0.37233482 & 1.0e-06 & 0.25320626 & 1.0e-06 & 0.25400586 & 1.0e-06 & 0.19973435$^\dagger$ & 5.1e-06$^\dagger$ & 0.08320897 & 1.0e-06\\
+aGRAAL (10) & 0.37233482 & 1.0e-06 & 0.25320626 & 9.7e-07 & 0.25400586 & 9.9e-07 & 0.19973415 & 1.0e-06 & 0.08320897 & 1.0e-06\\
+aGFRB (10) & 0.37233482 & 1.0e-06 & 0.25320626 & 1.0e-06 & 0.25400586 & 1.0e-06 & 0.19973415 & 1.0e-06 & 0.08320897 & 1.0e-06\\
+GFRB & 0.37233486$^\dagger$ & 1.1e-05$^\dagger$ & 0.25320632$^\dagger$ & 7.3e-06$^\dagger$ & 0.25400586 & 1.0e-06 & 0.19992048$^\dagger$ & 1.8e-04$^\dagger$ & 0.08988118$^\dagger$ & 2.0e-03$^\dagger$\\
+FBF & 0.37233482 & 1.0e-06 & 0.25320626 & 1.0e-06 & 0.25400586 & 1.0e-06 & 0.19973626$^\dagger$ & 1.7e-05$^\dagger$ & 0.08515009$^\dagger$ & 1.1e-03$^\dagger$\\
+FBM & 0.37233482 & 1.0e-06 & 0.25320626 & 1.0e-06 & 0.25400586 & 1.0e-06 & 0.19973415 & 1.0e-06 & 0.08321831$^\dagger$ & 1.2e-04$^\dagger$\\
+\bottomrule\end{tabular}\end{table}

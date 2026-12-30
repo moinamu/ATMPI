@@ -32,6 +32,7 @@ const METHOD_STYLE = Dict(
     "GFRB"   => (color = "#7b3294", line = :dash,    marker = :dtriangle, width = 1.2),
     "FBF"    => (color = "#b2182b", line = :dashdot, marker = :xcross,   width = 1.2),
     "aGFRB"  => (color = "#8c6d31", line = :dot,     marker = :rect,     width = 1.2),
+    "FBM"    => (color = "#4d4d4d", line = :dash,    marker = :star5,    width = 1.2),
 )
 const DEFAULT_STYLE = (color = "#7f7f7f", line = :dash, marker = :rect, width = 1.2)
 

@@ -34,9 +34,12 @@ end
 #  rule = :residual     ‖x_{n+1} − J_A(x_{n+1} − B(x_{n+1}))‖   (resolvent with λ = 1)
 #  rule = :difference   ‖x_{n+1} − x_n‖
 #  rule = :error        ‖x_{n+1} − x_star‖                     (x_star must be known)
+#  rule = :gap          prob.gap at the output of the resolvent: y_n for ATMPI and
+#                       FBF (x_{n+1} may leave the domain of A), the new
+#                       iterate for the other methods
 #  rule = :custom       opt.custom(x_{n+1})
 #
-#  The norm is prob.norm. The time of this test is part of the run time.
+#  The norm is prob.norm. This test is not timed: the solvers pause the clock.
 #  Its evaluations of B and J are not counted in evals_B and evals_J.
 
 function stopping_value(opt::Options, prob::Problem, x_new, x_old)::Float64
@@ -54,6 +57,13 @@ function stopping_value(opt::Options, prob::Problem, x_new, x_old)::Float64
             error("rule :error needs prob.x_star")
         end
         return prob.norm(x_new - prob.x_star)
+    end
+
+    if opt.rule == :gap
+        if prob.gap === nothing
+            error("rule :gap needs prob.gap")
+        end
+        return prob.gap(x_new)
     end
 
     if opt.rule == :custom

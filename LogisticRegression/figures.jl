@@ -1,9 +1,8 @@
 #=----------------------------------------------------------------------------
-  FIGURES  Figures of the logistic regression example:
+  FIGURES  Figure of the logistic regression example:
+           (adaptive methods from the initial stepsize 0.1)
              logistic_residual_convergence   residual ‖x_n − J_1(x_n − B(x_n))‖
                                              versus n, one panel per dataset
-             logistic_training_time          training time per dataset and
-                                             method (bars, logarithmic axis)
   Run:   julia LogisticRegression/figures.jl
          (after benchmark.jl; the newest results folder is used)
 
@@ -13,7 +12,6 @@
     Step 1. Load the common code and the figure helpers.
     Step 2. Load the newest results.
     Step 3. Residual figure: one panel per dataset, legend in the free slot.
-    Step 4. Training time figure.
 ----------------------------------------------------------------------------=#
 
 
@@ -25,6 +23,8 @@ include("../src/utils/figures.jl")
 # ---- Step 2: newest results -------------------------------------------------
 run_folder     = latest_run(joinpath(@__DIR__, "results"))
 setup, results = load_results(joinpath(run_folder, "benchmark.jld2"))
+@assert haskey(setup, "log_methods") && length(results) == length(setup["datasets"]) "the newest results are incomplete or from an older version; run benchmark.jl first"
+@assert all(haskey(r, m * "_status") for r in results for m in setup["log_methods"]) "the newest results are incomplete"
 methods        = setup["methods"]
 ndata          = length(results)
 println("Results folder: ", run_folder)
@@ -54,9 +54,3 @@ fig = plot(panels...; layout = (nrows, ncols), size = (780, 260 * nrows),
            left_margin = 4Plots.mm, bottom_margin = 3Plots.mm)
 save_figure(fig, run_folder, "logistic_residual_convergence")
 
-
-# ---- Step 4: training time --------------------------------------------------
-fig = plot(time_bars(results, methods, [r["case"] for r in results];
-                     ylabel = "Training time (s)");
-           size = (640, 320), left_margin = 3Plots.mm)
-save_figure(fig, run_folder, "logistic_training_time")

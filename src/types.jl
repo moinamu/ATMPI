@@ -39,8 +39,9 @@ end
 #  history[:stop]   stopping value at n = 0, 1, ..., iter (entry 1: starting point)
 #  history[:error]  ‖x_n − x_star‖ at n = 0, 1, ..., iter (only if x_star is given)
 #  history[:gap_last], history[:gap_avg]
-#                   ATMPI only, if prob.gap is given: the gap at y_n and at the
+#                   ATMPI only, if prob.gap is given and the rule is not :gap: the gap at y_n and at the
 #                   weighted average ȳ_{1,n} = Σ λ_k y_k / Σ λ_k, for n = 1, ..., iter
+#  history[:step]   stepsize used at n = 1, ..., iter (adaptive methods only)
 #
 #  Evaluations made by the stopping test are not counted in evals_B and evals_J.
 
