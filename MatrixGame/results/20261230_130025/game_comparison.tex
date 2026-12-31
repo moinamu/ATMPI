@@ -1,0 +1,12 @@
+\begin{table}[ht]\centering
+\caption{Matrix game: median number of evaluations of $B$ over 10 random games needed to reach a duality gap of $10^{-3}$ and $10^{-4}$, with at most 20000 evaluations. Evaluations made to compute the gap are not counted. Best values are in bold. The median uses all games, and an unsolved game counts as infinity; the number of solved games is in parentheses if some were not solved.}\label{tab:game-comparison}
+\begin{tabular}{lrrrrrr}\toprule
+ & \multicolumn{2}{c}{$p=q=50$} & \multicolumn{2}{c}{$p=q=100$} & \multicolumn{2}{c}{$p=q=200$}\\
+Method & $10^{-3}$ & $10^{-4}$ & $10^{-3}$ & $10^{-4}$ & $10^{-3}$ & $10^{-4}$\\ \midrule
+ATMPI & \textbf{422.5} & \textbf{2381.5} & \textbf{419.0} & \textbf{2213.5} & \textbf{379.5} & \textbf{2071.0}\\
+MFRBSM & 636.5 & 4032.5 & 530.5 & 3484.0 & 488.0 & 2814.5\\
+aGRAAL & 556.0 & 2704.5 & 515.5 & 2340.5 & 447.0 & 2544.5\\
+GFRB & 2648.0 & -- (4) & 2056.5 & 17545.5 (6) & 1885.5 & 9515.5\\
+FBF & 1996.0 & 16998.0 (6) & 1611.0 & 10470.0 (7) & 1423.0 & 8276.0\\
+aGFRB & 501.5 & 2575.5 & 433.0 & 2450.5 & 407.0 & 2083.5\\
+\bottomrule\end{tabular}\end{table}

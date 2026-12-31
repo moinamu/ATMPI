@@ -1,6 +1,6 @@
 #=----------------------------------------------------------------------------
-  aGFRB |  Generalized forward-reflected-backward method with a
-        |  non-decreasing adaptive stepsize
+  aGFRB |  Generalized forward-reflected-backward method with an
+        |  adaptive stepsize (growth and resets)
         |  S. Soe, V. Vetrivel, J.-C. Yao. On generalized
         |  forward-reflected-backward method for monotone inclusion problems.
         |  arXiv:2509.02005v2 (2026), Algorithm 1.
@@ -44,6 +44,7 @@ function solve_aGFRB(prob::Problem, x_m1, x0, x1, para::aGFRB_Params, opt::Optio
     # ---- History at the starting point (n = 0), before the timer -------------
     hist_stop  = Float64[]
     hist_error = Float64[]
+    hist_step  = Float64[]                 # stepsize used at iteration n = 1, 2, ...
     if opt.history
         push!(hist_stop, initial_stopping_value(opt, prob, x1))
         if prob.x_star !== nothing
@@ -99,6 +100,7 @@ function solve_aGFRB(prob::Problem, x_m1, x0, x1, para::aGFRB_Params, opt::Optio
         iter = n
         if opt.history
             push!(hist_stop, stop_value)
+            push!(hist_step, λ)
             if prob.x_star !== nothing
                 push!(hist_error, prob.norm(x_new - prob.x_star))
             end
@@ -143,6 +145,6 @@ function solve_aGFRB(prob::Problem, x_m1, x0, x1, para::aGFRB_Params, opt::Optio
         params      = Dict(:α => α, :δ => δ, :ε => ε, :c1 => c1, :c2 => c2,
                            :γ => γ.(0:2), :λ0 => λ0, :λm1 => λm1,
                            :rule => opt.rule, :tol => opt.tol),
-        history     = Dict(:stop => hist_stop, :error => hist_error),
+        history     = Dict(:stop => hist_stop, :error => hist_error, :step => hist_step),
     )
 end

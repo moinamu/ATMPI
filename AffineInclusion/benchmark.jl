@@ -90,7 +90,7 @@ mfrbsm_text = @sprintf("μ = %g, λ0 = λ-1 = %g", q.μ, q.λ0)
 r = aGRAAL_Params()
 agraal_text = @sprintf("φ = %g, λ0 = %g, λ_max = %g", r.φ, r.λ0, r.λ_max)
 g = aGFRB_Params()
-agfrb_text  = @sprintf("α = %g, δ = %g, ε = %g, c₁ = %.4f, c₂ = %.4f, γ_k = 0.1/k^1.001, λ0 = λ-1 = %g",
+agfrb_text  = @sprintf("α = %g, δ = %g, ε = %g, c₁ = %.4f, c₂ = %.4f, γ_0 = 0.1, γ_k = 0.1/k^1.001 (k ≥ 1), λ0 = λ-1 = %g",
                        g.α, g.δ, g.ε, g.c1, g.c2, g.λ0)
 
 setup = Dict(

@@ -11,6 +11,7 @@
 #  Layout of the saved data (the same for all four problems)
 #    setup     Dict with the settings of the run; setup["methods"] is the list
 #              of method names in the order used in tables and figures
+#              (optional setup["log_methods"]: the runs listed in the log)
 #    results   one Dict per case, with
 #                results[c]["case"]              name of the case
 #                results[c][method]              Solution of that method
@@ -49,7 +50,7 @@ function write_log(path::String, setup, results)
         println(io, "Date          : ", Dates.format(now(), "yyyy-mm-dd HH:MM"))
         println(io, "Julia version : ", VERSION)
         println(io, "CPU           : ", Sys.cpu_info()[1].model)
-        @printf(io, "Memory        : %.1f GB\n", Sys.total_memory() / 2^30)
+        @printf(io, "Memory        : %.1f GiB\n", Sys.total_memory() / 2^30)
         println(io)
 
         println(io, "Setup")
@@ -60,11 +61,11 @@ function write_log(path::String, setup, results)
         for r in results
             println(io)
             println(io, r["case"])
-            @printf(io, "  %-8s %8s %10s %8s %8s %12s  %s\n",
+            @printf(io, "  %-14s %8s %12s %8s %8s %12s  %s\n",
                     "Method", "Iter", "Time (s)", "#B", "#J", "Stop value", "Status")
-            for method in setup["methods"]
+            for method in get(setup, "log_methods", setup["methods"])
                 sol = r[method]
-                @printf(io, "  %-8s %8d %10.3f %8d %8d %12.2e  %s\n",
+                @printf(io, "  %-14s %8d %12.6f %8d %8d %12.2e  %s\n",
                         method, sol.iter, sol.time, sol.evals_B, sol.evals_J,
                         last_stop_value(sol), r[method * "_status"])
             end

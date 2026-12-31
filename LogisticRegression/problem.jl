@@ -12,13 +12,12 @@
   Features are used as they are; no normalization and no intercept.
 
   Lipschitz constant of B:  L = ‖D‖₂² / (4m).
-  ‖D‖₂ (largest singular value) is computed by power iteration
-  (largest_singular_value below), without forming DᵀD.
+  ‖D‖₂² is the largest eigenvalue of DᵀD.
 
   Functions:
     make_problem(D, b, ν)                    (prob, data)
     objective(D, b, ν, x)                    value h(x) of the objective
-    largest_singular_value(D; seed, tol)     ‖D‖₂
+    lipschitz(D)                             L = ‖D‖₂² / (4m)
 ----------------------------------------------------------------------------=#
 
 
@@ -63,27 +62,9 @@ end
 
 
 """
-    largest_singular_value(D; seed = 0, tol = 1e-10, maxiter = 10_000)
+    lipschitz(D)
 
-Largest singular value ‖D‖₂ by the power iteration on DᵀD:
-    v ← DᵀD v / ‖DᵀD v‖,   σ² ≈ ‖D v‖²,
-stopped when σ² changes by less than `tol` (relative). The start vector
-is random with its own generator (`seed`), so the result is reproducible.
+Lipschitz constant L = ‖D‖₂² / (4m) of B, from the largest eigenvalue of DᵀD
+(a matrix of size at most 300 × 300 for the datasets used here).
 """
-function largest_singular_value(D; seed::Int = 0, tol::Float64 = 1e-10,
-                                maxiter::Int = 10_000)
-    v = randn(MersenneTwister(seed), size(D, 2))
-    v = v / norm(v)
-    σ2 = 0.0
-    for k in 1:maxiter
-        w  = D' * (D * v)                     # DᵀD v without forming DᵀD
-        σ2_new = dot(v, w)                    # = ‖D v‖²
-        v  = w / norm(w)
-        if abs(σ2_new - σ2) <= tol * σ2_new
-            return sqrt(σ2_new)
-        end
-        σ2 = σ2_new
-    end
-    @warn "power iteration did not reach the tolerance"
-    return sqrt(σ2)
-end
+lipschitz(D) = eigmax(Symmetric(Matrix(D' * D))) / (4 * size(D, 1))

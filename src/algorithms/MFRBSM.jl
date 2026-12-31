@@ -32,6 +32,7 @@ function solve_MFRBSM(prob::Problem, x_m1, x0, para::MFRBSM_Params, opt::Options
     # ---- History at the starting point (n = 0), before the timer -------------
     hist_stop  = Float64[]
     hist_error = Float64[]
+    hist_step  = Float64[]                 # stepsize used at iteration n = 1, 2, ...
     if opt.history
         push!(hist_stop, initial_stopping_value(opt, prob, x0))
         if prob.x_star !== nothing
@@ -82,6 +83,7 @@ function solve_MFRBSM(prob::Problem, x_m1, x0, para::MFRBSM_Params, opt::Options
         iter = n
         if opt.history
             push!(hist_stop, stop_value)
+            push!(hist_step, λ)
             if prob.x_star !== nothing
                 push!(hist_error, prob.norm(x_new - prob.x_star))
             end
@@ -123,6 +125,6 @@ function solve_MFRBSM(prob::Problem, x_m1, x0, para::MFRBSM_Params, opt::Options
         evals_J     = nJ,
         params      = Dict(:μ => μ, :λ0 => λ0, :λm1 => λm1,
                            :rule => opt.rule, :tol => opt.tol),
-        history     = Dict(:stop => hist_stop, :error => hist_error),
+        history     = Dict(:stop => hist_stop, :error => hist_error, :step => hist_step),
     )
 end

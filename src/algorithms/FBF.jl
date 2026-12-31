@@ -65,7 +65,7 @@ function solve_FBF(prob::Problem, x0, para::FBF_Params, opt::Options)::Solution
         elapsed = elapsed + (time_ns() - clock)        # pause the clock
 
         # Stopping value and history (not timed)
-        stop_value = stopping_value(opt, prob, x_new, x)
+        stop_value = stopping_value(opt, prob, opt.rule == :gap ? y : x_new, x)
         iter = n
         if opt.history
             push!(hist_stop, stop_value)

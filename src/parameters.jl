@@ -1,6 +1,6 @@
 # =============================================================================
 #  parameters.jl
-#  Parameters of the six methods compared in the numerical experiments.
+#  Parameters of the methods compared in the numerical experiments.
 #
 #  One struct per method:
 #    ATMPI_Params    proposed method (Algorithm 1 of the paper)
@@ -9,16 +9,17 @@
 #    GFRB_Params     Nguyen (2026), Corollary 3.1
 #    FBF_Params      Tseng (2000)
 #    aGFRB_Params    Soe, Vetrivel, Yao (2026), Algorithm 1 (adaptive GFRB)
+#    FBM_Params      forward-backward method (logistic regression only)
 #
 #  The default values are the values of Section 5 of the paper. They are the
 #  same for all test problems. All adaptive methods start from the same
-#  initial stepsize 0.1.
+#  initial stepsize 0.1; logistic regression also uses 10.
 #
 #  Rules used in this file
 #    - Field names follow the symbols of the source paper (θ, μ, λ, ...).
 #    - A parameter that depends on the iteration n is a function of n,
 #      for example α = n -> 1/(n+1)^1.001; an algorithm reads it as para.α(n).
-#    - GFRB and FBF use a fixed stepsize that depends on the Lipschitz
+#    - GFRB, FBF and FBM use a fixed stepsize that depends on the Lipschitz
 #      constant L of B. It has no default value and must be given in
 #      benchmark.jl, for example  FBF_Params(λ = 0.5/L).
 #
@@ -81,6 +82,14 @@ end
 
 Base.@kwdef struct FBF_Params
     λ :: Float64              # fixed stepsize; set in benchmark.jl as λ = 0.5/L
+end
+
+
+# ---- FBM: forward-backward method --------------------------------------------
+#  Condition:  0 < λ < 2/L, with B cocoercive with constant 1/L.
+
+Base.@kwdef struct FBM_Params
+    λ :: Float64              # fixed stepsize; set in benchmark.jl as λ = 1/L
 end
 
 

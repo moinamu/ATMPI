@@ -16,7 +16,8 @@
 
   Each iteration uses one resolvent and one new evaluation of B; the value
   B(y_{n−1}) is stored from the previous iteration.
-  The stopping test and the returned point use the main iterates x_n.
+  The returned point is the main iterate x_{n+1}, and the stopping test uses it
+  too, except for the rule :gap, which is evaluated at y_n.
   If prob.gap is given, the gap at y_n and at the weighted average
   ȳ_{1,n} = Σ λ_k y_k / Σ λ_k is recorded (not timed).
 ----------------------------------------------------------------------------=#
@@ -40,6 +41,7 @@ function solve_ATMPI(prob::Problem, x0, x1, y0, para::ATMPI_Params, opt::Options
     # ---- History at the starting point (n = 0), before the timer -------------
     hist_stop  = Float64[]
     hist_error = Float64[]
+    hist_step  = Float64[]                 # stepsize used at iteration n = 1, 2, ...
     hist_gap_last = Float64[]              # gap at y_n          (if prob.gap is given)
     hist_gap_avg  = Float64[]              # gap at ȳ_{1,n}      (if prob.gap is given)
     y_sum = zero(y0)                       # Σ λ_k y_k, for the weighted average
@@ -94,14 +96,15 @@ function solve_ATMPI(prob::Problem, x0, x1, y0, para::ATMPI_Params, opt::Options
         elapsed = elapsed + (time_ns() - clock)        # pause the clock
 
         # Stopping value and history (not timed)
-        stop_value = stopping_value(opt, prob, x_new, x)
+        stop_value = stopping_value(opt, prob, opt.rule == :gap ? y : x_new, x)
         iter = n
         if opt.history
             push!(hist_stop, stop_value)
+            push!(hist_step, λ)
             if prob.x_star !== nothing
                 push!(hist_error, prob.norm(x_new - prob.x_star))
             end
-            if prob.gap !== nothing
+            if prob.gap !== nothing && opt.rule != :gap
                 y_sum = y_sum + λ * y                  # λ is still λ_n here
                 λ_sum = λ_sum + λ
                 push!(hist_gap_last, prob.gap(y))
@@ -146,7 +149,7 @@ function solve_ATMPI(prob::Problem, x0, x1, y0, para::ATMPI_Params, opt::Options
         params      = Dict(:θ => θ, :μ => μ, :λ1 => λ1,
                            :α => α.(1:3), :β => β.(1:3),          # first three values
                            :rule => opt.rule, :tol => opt.tol),
-        history     = Dict(:stop => hist_stop, :error => hist_error,
+        history     = Dict(:stop => hist_stop, :error => hist_error, :step => hist_step,
                            :gap_last => hist_gap_last, :gap_avg => hist_gap_avg),
     )
 end

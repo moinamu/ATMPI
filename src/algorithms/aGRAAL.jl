@@ -38,6 +38,7 @@ function solve_aGRAAL(prob::Problem, x0, para::aGRAAL_Params, opt::Options)::Sol
     # ---- History at the starting point (n = 0), before the timer -------------
     hist_stop  = Float64[]
     hist_error = Float64[]
+    hist_step  = Float64[]                 # stepsize used at iteration n = 1, 2, ...
     if opt.history
         push!(hist_stop, initial_stopping_value(opt, prob, x0))
         if prob.x_star !== nothing
@@ -84,6 +85,9 @@ function solve_aGRAAL(prob::Problem, x0, para::aGRAAL_Params, opt::Options)::Sol
         Bz_new = prob.B(z_new)                         # B(z_{n+1})
         nB = nB + 1
 
+        # Step 3
+        θ = φ * λ / λ_prev                             # θ_n
+
         elapsed = elapsed + (time_ns() - clock)        # pause the clock
 
         # Stopping value and history (not timed)
@@ -91,13 +95,13 @@ function solve_aGRAAL(prob::Problem, x0, para::aGRAAL_Params, opt::Options)::Sol
         iter = n
         if opt.history
             push!(hist_stop, stop_value)
+            push!(hist_step, λ)
             if prob.x_star !== nothing
                 push!(hist_error, prob.norm(z_new - prob.x_star))
             end
         end
 
-        # Step 3 and values for the next iteration
-        θ       = φ * λ / λ_prev                       # θ_n
+        # Values for the next iteration
         λ_prev  = λ
         z_prev  = z
         Bz_prev = Bz
@@ -133,6 +137,6 @@ function solve_aGRAAL(prob::Problem, x0, para::aGRAAL_Params, opt::Options)::Sol
         evals_J     = nJ,
         params      = Dict(:φ => φ, :λ0 => λ0, :λ_max => λ_max, :ρ => ρ,
                            :rule => opt.rule, :tol => opt.tol),
-        history     = Dict(:stop => hist_stop, :error => hist_error),
+        history     = Dict(:stop => hist_stop, :error => hist_error, :step => hist_step),
     )
 end

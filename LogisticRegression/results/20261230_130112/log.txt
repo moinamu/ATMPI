@@ -1,0 +1,101 @@
+Date          : 2026-12-30 13:23
+Julia version : 1.12.6
+CPU           : Intel(R) Core(TM) i9-9900K CPU @ 3.60GHz
+Memory        : 31.9 GiB
+
+Setup
+  ATMPI           : θ = -0.1, μ = 0.9·bound, α_n = β_n = 1/(n+1)^1.001
+  FBF             : λ = 0.5/L
+  FBM             : λ = 1/L
+  GFRB            : a = 0, b = 0.5, γ = 0.25/L
+  MFRBSM          : μ = 0.49
+  aGFRB           : α = δ = 0.01, ε = 1e-12, c₂ = 0.9(1−ε−α)/(2|δ|+2), c₁ = 0.9c₂, γ_0 = 0.1, γ_k = 0.1/k^1.001 (k ≥ 1)
+  aGRAAL          : φ = 1.5, λ_max = 1e6
+  adaptive        : ["ATMPI", "MFRBSM", "aGRAAL", "aGFRB"]
+  consecutive     : 1
+  data            : all samples; original features; labels in {-1,+1}; no intercept
+  datasets        : [(name = "a9a", file = "a9a.txt", seed = 1), (name = "w8a", file = "w8a.txt", seed = 2), (name = "ijcnn1", file = "ijcnn1.txt", seed = 3), (name = "phishing", file = "phishing.txt", seed = 4), (name = "mushrooms", file = "mushrooms.txt", seed = 5)]
+  date            : 20261230_130112
+  initial_point   : x0 = 4(rand − 0.5), seed of the dataset, shared by all methods
+  julia_version   : 1.12.6
+  lipschitz       : L = (largest eigenvalue of DᵀD)/(4m)
+  log_methods     : ["ATMPI", "MFRBSM", "aGRAAL", "aGFRB", "GFRB", "FBF", "FBM", "ATMPI_start2", "MFRBSM_start2", "aGRAAL_start2", "aGFRB_start2"]
+  max_iterations  : 20000
+  methods         : ["ATMPI", "MFRBSM", "aGRAAL", "aGFRB", "GFRB", "FBF", "FBM"]
+  nu_rule         : ν = 0.005‖Dᵀb‖∞ / m
+  problem         : logistic_regression
+  second_start    : 10.0
+  start           : 0.1
+  stopping        : ‖x − J_1(x − B(x))‖ ≤ tol
+  timing          : single runs, compilation included; not meant for comparison
+  tolerance       : 1.0e-6
+
+a9a
+  Method             Iter     Time (s)       #B       #J   Stop value  Status
+  ATMPI              3266     5.921733     3267     3266     9.99e-07  converged
+  MFRBSM            20000    30.962982    20002    20000     1.10e-04  maxiter
+  aGRAAL             3240     5.226077     3242     3241     9.97e-07  converged
+  aGFRB             16429    25.647710    16432    16429     1.00e-06  converged
+  GFRB              20000    29.497120    20003    20000     1.12e-05  maxiter
+  FBF               14135    42.788273    28270    14135     9.99e-07  converged
+  FBM                7064    10.415454     7064     7064     9.99e-07  converged
+  ATMPI_start2       3193     4.282517     3194     3193     9.99e-07  converged
+  MFRBSM_start2      5109     7.254951     5111     5109     9.99e-07  converged
+  aGRAAL_start2      3405     4.774849     3407     3406     9.99e-07  converged
+  aGFRB_start2       4471     6.447961     4474     4471     9.99e-07  converged
+
+w8a
+  Method             Iter     Time (s)       #B       #J   Stop value  Status
+  ATMPI               348     0.967049      349      348     9.88e-07  converged
+  MFRBSM            20000    47.046167    20002    20000     7.33e-04  maxiter
+  aGRAAL              419     0.955598      421      420     9.85e-07  converged
+  aGFRB             20000    44.991800    20003    20000     2.27e-05  maxiter
+  GFRB              20000    43.764119    20003    20000     7.32e-06  maxiter
+  FBF               15845    70.160028    31690    15845     1.00e-06  converged
+  FBM                7916    17.537782     7916     7916     9.99e-07  converged
+  ATMPI_start2        339     0.959342      340      339     9.86e-07  converged
+  MFRBSM_start2      2290     4.769413     2292     2290     9.99e-07  converged
+  aGRAAL_start2       362     0.885073      364      363     9.66e-07  converged
+  aGFRB_start2       1779     3.962034     1782     1779     9.97e-07  converged
+
+ijcnn1
+  Method             Iter     Time (s)       #B       #J   Stop value  Status
+  ATMPI               497     1.360267      498      497     9.94e-07  converged
+  MFRBSM            20000    44.535221    20002    20000     1.56e-03  maxiter
+  aGRAAL              591     1.425248      593      592     9.86e-07  converged
+  aGFRB             20000    44.071033    20003    20000     2.64e-04  maxiter
+  GFRB               4442    10.458543     4445     4442     1.00e-06  converged
+  FBF                2224    10.178276     4448     2224     9.99e-07  converged
+  FBM                1104     2.458312     1104     1104     9.98e-07  converged
+  ATMPI_start2        472     1.092619      473      472     9.95e-07  converged
+  MFRBSM_start2      1930     4.421165     1932     1930     9.99e-07  converged
+  aGRAAL_start2       521     0.943265      523      522     9.92e-07  converged
+  aGFRB_start2       1091     2.388819     1094     1091     9.99e-07  converged
+
+phishing
+  Method             Iter     Time (s)       #B       #J   Stop value  Status
+  ATMPI              3321     2.172728     3322     3321     9.98e-07  converged
+  MFRBSM            20000    13.781635    20002    20000     3.18e-03  maxiter
+  aGRAAL             3301     2.040326     3303     3302     9.98e-07  converged
+  aGFRB             20000    13.173890    20003    20000     1.00e-03  maxiter
+  GFRB              20000    13.017056    20003    20000     1.80e-04  maxiter
+  FBF               20000    26.223038    40000    20000     1.70e-05  maxiter
+  FBM               17360    11.378852    17360    17360     1.00e-06  converged
+  ATMPI_start2       3291     2.293041     3292     3291     9.99e-07  converged
+  MFRBSM_start2     20000    13.211979    20002    20000     5.13e-06  maxiter
+  aGRAAL_start2      3204     2.126973     3206     3205     1.00e-06  converged
+  aGFRB_start2      16002    10.576208    16005    16002     1.00e-06  converged
+
+mushrooms
+  Method             Iter     Time (s)       #B       #J   Stop value  Status
+  ATMPI              1936     0.651391     1937     1936     9.97e-07  converged
+  MFRBSM            20000     7.299598    20002    20000     2.00e-03  maxiter
+  aGRAAL             2054     0.700070     2056     2055     9.95e-07  converged
+  aGFRB             20000     7.306993    20003    20000     6.87e-04  maxiter
+  GFRB              20000     7.197811    20003    20000     2.05e-03  maxiter
+  FBF               20000    14.492132    40000    20000     1.08e-03  maxiter
+  FBM               20000     7.495351    20000    20000     1.18e-04  maxiter
+  ATMPI_start2       1899     0.663210     1900     1899     9.97e-07  converged
+  MFRBSM_start2     11466     4.415344    11468    11466     1.00e-06  converged
+  aGRAAL_start2      1966     0.760792     1968     1967     9.97e-07  converged
+  aGFRB_start2       7343     2.848467     7346     7343     1.00e-06  converged

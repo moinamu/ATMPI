@@ -1,0 +1,19 @@
+\begin{table}[ht]\centering
+\caption{Number of iterations and of evaluations of $B$ required to reach $\|x_n - J_1(x_n - B(x_n))\| \le 10^{-6}$ for the $\ell_1$-regularized logistic regression problems. The initial stepsize of the adaptive methods is in parentheses. Best values are in bold; ``--'' means that the tolerance was not reached within 20000 iterations. Evaluations of $B$ made by the stopping test are not counted.}\label{tab:logistic-iterations}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrrrr}\toprule
+ & \multicolumn{2}{c}{a9a} & \multicolumn{2}{c}{w8a} & \multicolumn{2}{c}{ijcnn1} & \multicolumn{2}{c}{phishing} & \multicolumn{2}{c}{mushrooms}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+Method & Iter. & \#$B$ & Iter. & \#$B$ & Iter. & \#$B$ & Iter. & \#$B$ & Iter. & \#$B$\\ \midrule
+ATMPI (0.1) & 3266 & 3267 & 348 & 349 & 497 & 498 & 3321 & 3322 & 1936 & 1937\\
+MFRBSM (0.1) & -- & -- & -- & -- & -- & -- & -- & -- & -- & --\\
+aGRAAL (0.1) & 3240 & 3242 & 419 & 421 & 591 & 593 & 3301 & 3303 & 2054 & 2056\\
+aGFRB (0.1) & 16429 & 16432 & -- & -- & -- & -- & -- & -- & -- & --\\
+ATMPI (10) & \textbf{3193} & \textbf{3194} & \textbf{339} & \textbf{340} & \textbf{472} & \textbf{473} & 3291 & 3292 & \textbf{1899} & \textbf{1900}\\
+MFRBSM (10) & 5109 & 5111 & 2290 & 2292 & 1930 & 1932 & -- & -- & 11466 & 11468\\
+aGRAAL (10) & 3405 & 3407 & 362 & 364 & 521 & 523 & \textbf{3204} & \textbf{3206} & 1966 & 1968\\
+aGFRB (10) & 4471 & 4474 & 1779 & 1782 & 1091 & 1094 & 16002 & 16005 & 7343 & 7346\\
+GFRB & -- & -- & -- & -- & 4442 & 4445 & -- & -- & -- & --\\
+FBF & 14135 & 28270 & 15845 & 31690 & 2224 & 4448 & -- & -- & -- & --\\
+FBM & 7064 & 7064 & 7916 & 7916 & 1104 & 1104 & 17360 & 17360 & -- & --\\
+\bottomrule\end{tabular}\end{table}

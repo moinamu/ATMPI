@@ -135,7 +135,9 @@ function table_cells(results, methods, columns, case_titles, layout; mark = "†
         end
         return t
     end
-    isbest(i, c, k) = best[k][c] != "" && text(i, c, k) == best[k][c]
+    # Compare the value without the mark, so a marked value can also be best.
+    isbest(i, c, k) = best[k][c] != "" &&
+                      value_text(values[k][i, c], columns[k]) == best[k][c]
 
     if layout == :methods                       # rows = methods, groups = cases
         rows, groups = collect(methods), collect(case_titles)
